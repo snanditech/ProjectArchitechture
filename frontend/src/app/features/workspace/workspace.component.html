@@ -1,0 +1,167 @@
+<section class="workspace">
+  <div class="workspace__header">
+    <div>
+      <p class="eyebrow">Protected workspace</p>
+      <h1>Architecture control surface</h1>
+      <p>
+        This view exercises the backend API, the Dapper persistence layer, and
+        the MCP connectivity adapter using your Azure AD token.
+      </p>
+    </div>
+
+    <button type="button" class="refresh" (click)="loadWorkspace()" [disabled]="loading()">
+      Refresh
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="status status--error">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <div class="workspace__grid">
+    <section class="card form-card">
+      <h2>Create work item</h2>
+      <label>
+        <span>Title</span>
+        <input [(ngModel)]="title" name="title" placeholder="Design AKS migration plan" />
+      </label>
+
+      <label>
+        <span>Description</span>
+        <textarea
+          [(ngModel)]="description"
+          name="description"
+          rows="5"
+          placeholder="Describe the next architecture deliverable."
+        ></textarea>
+      </label>
+
+      <button type="button" class="primary" (click)="createWorkItem()">
+        Save work item
+      </button>
+    </section>
+
+    <section class="card info-card">
+      <h2>MCP server status</h2>
+
+      @if (mcpOverview(); as overview) {
+        <dl>
+          <div>
+            <dt>Name</dt>
+            <dd>{{ overview.serverName }}</dd>
+          </div>
+          <div>
+            <dt>Endpoint</dt>
+            <dd>{{ overview.baseUrl }}</dd>
+          </div>
+          <div>
+            <dt>Enabled</dt>
+            <dd>{{ overview.enabled ? 'Yes' : 'No' }}</dd>
+          </div>
+        </dl>
+
+        <div class="chips">
+          @for (operation of overview.supportedOperations; track operation) {
+            <span>{{ operation }}</span>
+          }
+        </div>
+
+        <div class="connectors">
+          @for (connector of overview.connectors; track connector.namespace) {
+            <article>
+              <div class="connector__header">
+                <strong>{{ connector.name }}</strong>
+                <span>{{ connector.enabled ? 'Enabled' : 'Disabled' }}</span>
+              </div>
+              <p>{{ connector.namespace }}.*</p>
+              <small>{{ connector.description }}</small>
+            </article>
+          }
+        </div>
+      } @else {
+        <p class="muted">No MCP overview available yet.</p>
+      }
+    </section>
+  </div>
+
+  <div class="workspace__grid">
+    <section class="card list-card">
+      <div class="card__heading">
+        <h2>Work items</h2>
+        <span>{{ workItems().length }} items</span>
+      </div>
+
+      @if (workItems().length === 0) {
+        <p class="muted">No work items found yet. Add one to test persistence.</p>
+      } @else {
+        <div class="list">
+          @for (item of workItems(); track item.id) {
+            <article>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description || 'No description provided.' }}</p>
+                <small>
+                  {{ item.status }} • Updated {{ item.updatedUtc | date: 'medium' }}
+                </small>
+              </div>
+
+              <button
+                type="button"
+                class="secondary"
+                (click)="completeWorkItem(item)"
+                [disabled]="item.status === 'Completed'"
+              >
+                {{ item.status === 'Completed' ? 'Completed' : 'Mark complete' }}
+              </button>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="card form-card">
+      <h2>Invoke MCP tool</h2>
+      <label>
+        <span>Tool</span>
+        <select
+          [ngModel]="toolName"
+          (ngModelChange)="applyToolSelection($event)"
+          name="toolName"
+        >
+          @for (tool of mcpToolCatalog(); track tool.name) {
+            <option [value]="tool.name">{{ tool.name }}</option>
+          }
+        </select>
+      </label>
+
+      @if (toolName) {
+        <div class="tool-summary">
+          @if (mcpToolCatalog().find((tool) => tool.name === toolName); as selectedTool) {
+            <strong>{{ selectedTool.title }}</strong>
+            <p>{{ selectedTool.description }}</p>
+            <small>Connector: {{ selectedTool.connector }}</small>
+          }
+        </div>
+      }
+
+      <label>
+        <span>Arguments (JSON)</span>
+        <textarea [(ngModel)]="toolArguments" name="toolArguments" rows="8"></textarea>
+      </label>
+
+      <button type="button" class="primary" (click)="invokeTool()">
+        Send request
+      </button>
+
+      @if (lastToolResponse(); as response) {
+        <div class="status" [class.status--error]="!response.success">
+          <strong>{{ response.success ? 'Tool call succeeded' : 'Tool call failed' }}</strong>
+          <p>{{ response.errorMessage || 'Response payload captured below.' }}</p>
+          <pre>{{ response.payload | json }}</pre>
+        </div>
+      }
+    </section>
+  </div>
+</section>

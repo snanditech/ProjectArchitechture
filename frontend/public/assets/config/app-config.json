@@ -1,0 +1,17 @@
+{
+  "api": {
+    "baseUrl": "https://localhost:8080"
+  },
+  "auth": {
+    "clientId": "00000000-0000-0000-0000-000000000000",
+    "authority": "https://login.microsoftonline.com/common",
+    "redirectUri": "http://localhost:4200",
+    "postLogoutRedirectUri": "http://localhost:4200",
+    "apiScope": "api://00000000-0000-0000-0000-000000000000/access_as_user",
+    "loginScopes": [
+      "openid",
+      "profile",
+      "email"
+    ]
+  }
+}

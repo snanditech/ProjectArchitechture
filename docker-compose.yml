@@ -1,0 +1,39 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      AzureAd__Instance: https://login.microsoftonline.com/
+      AzureAd__TenantId: common
+      AzureAd__ClientId: 00000000-0000-0000-0000-000000000000
+      AzureAd__Audience: api://00000000-0000-0000-0000-000000000000
+      ConnectionStrings__SqlDatabase: Server=tcp:your-server.database.windows.net,1433;Initial Catalog=project-architecture-setup;Persist Security Info=False;User ID=your-user;Password=your-password;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;
+      SqlDatabase__InitializeSchemaOnStartup: "false"
+      ApplicationLogging__UseJsonConsole: "true"
+      ApplicationLogging__IncludeScopes: "true"
+      ApplicationLogging__CorrelationIdHeader: X-Correlation-ID
+      ApplicationLogging__SlowRequestThresholdMs: "1500"
+      ApplicationLogging__Database__Enabled: "false"
+      ApplicationLogging__Database__MinimumLevel: Error
+      McpServer__ServerName: Primary MCP Gateway
+      McpServer__BaseUrl: http://host.docker.internal:3001/
+      McpServer__Enabled: "true"
+      McpServer__TimeoutSeconds: "30"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api
+    environment:
+      API_BASE_URL: http://localhost:8080
+      AZURE_AD_CLIENT_ID: 00000000-0000-0000-0000-000000000000
+      AZURE_AD_TENANT_ID: common
+      AZURE_AD_REDIRECT_URI: http://localhost:4200
+      AZURE_AD_POST_LOGOUT_REDIRECT_URI: http://localhost:4200
+      AZURE_AD_API_SCOPE: api://00000000-0000-0000-0000-000000000000/access_as_user

@@ -1,0 +1,46 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700&display=swap');
+
+:root {
+  --color-bg: #f3efe4;
+  --color-bg-2: #d7edf2;
+  --color-panel: rgba(255, 255, 255, 0.82);
+  --color-ink: #17324d;
+  --color-muted: #516579;
+  --color-accent: #0b7fab;
+  --color-highlight: #1ea672;
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at top left, rgba(11, 127, 171, 0.26), transparent 32%),
+    radial-gradient(circle at top right, rgba(30, 166, 114, 0.18), transparent 24%),
+    linear-gradient(180deg, var(--color-bg) 0%, #f8fafb 36%, var(--color-bg-2) 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+strong {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}

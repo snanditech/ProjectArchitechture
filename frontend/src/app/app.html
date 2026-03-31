@@ -1,0 +1,32 @@
+<div class="shell">
+  <header class="shell__header">
+    <a class="brand" routerLink="/">
+      <span class="brand__kicker">Project Architecture</span>
+      <strong>Angular + .NET Starter</strong>
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Overview
+      </a>
+      <a routerLink="/workspace" routerLinkActive="active">Workspace</a>
+    </nav>
+
+    <div class="session">
+      @if (authService.isAuthenticated()) {
+        <div class="session__user">
+          <span>Signed in</span>
+          <strong>{{ authService.displayName() }}</strong>
+        </div>
+
+        <button type="button" class="session__action" (click)="signOut()">Sign out</button>
+      } @else {
+        <button type="button" class="session__action" (click)="signIn()">Sign in</button>
+      }
+    </div>
+  </header>
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+</div>

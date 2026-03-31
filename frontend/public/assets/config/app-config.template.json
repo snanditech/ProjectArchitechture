@@ -1,0 +1,17 @@
+{
+  "api": {
+    "baseUrl": "${API_BASE_URL}"
+  },
+  "auth": {
+    "clientId": "${AZURE_AD_CLIENT_ID}",
+    "authority": "https://login.microsoftonline.com/${AZURE_AD_TENANT_ID}",
+    "redirectUri": "${AZURE_AD_REDIRECT_URI}",
+    "postLogoutRedirectUri": "${AZURE_AD_POST_LOGOUT_REDIRECT_URI}",
+    "apiScope": "${AZURE_AD_API_SCOPE}",
+    "loginScopes": [
+      "openid",
+      "profile",
+      "email"
+    ]
+  }
+}

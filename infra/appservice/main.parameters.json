@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "frontendImage": {
+      "value": "myregistry.azurecr.io/project-architecture-setup/frontend:latest"
+    },
+    "apiImage": {
+      "value": "myregistry.azurecr.io/project-architecture-setup/api:latest"
+    },
+    "azureAdClientId": {
+      "value": "00000000-0000-0000-0000-000000000000"
+    },
+    "azureAdTenantId": {
+      "value": "common"
+    },
+    "azureAdAudience": {
+      "value": "api://00000000-0000-0000-0000-000000000000"
+    },
+    "sqlConnectionString": {
+      "value": "Server=tcp:your-server.database.windows.net,1433;Initial Catalog=project-architecture-setup;Persist Security Info=False;User ID=your-user;Password=your-password;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+    },
+    "mcpBaseUrl": {
+      "value": "https://your-mcp-host.example.com/"
+    },
+    "frontendPublicUrl": {
+      "value": "https://projarch-frontend.azurewebsites.net"
+    }
+  }
+}
